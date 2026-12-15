@@ -1,0 +1,53 @@
+#! /usr/bin/vvp
+:ivl_version "12.0 (stable)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/system.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_sys.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_textio.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/v2005_math.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/va_math.vpi";
+S_0x63cf66d94f60 .scope module, "demux_1_4" "demux_1_4" 2 1;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "y";
+    .port_info 1 /INPUT 1 "s0";
+    .port_info 2 /INPUT 1 "s1";
+    .port_info 3 /OUTPUT 1 "i0";
+    .port_info 4 /OUTPUT 1 "i1";
+    .port_info 5 /OUTPUT 1 "i2";
+    .port_info 6 /OUTPUT 1 "i3";
+o0x7fe8cd929258 .functor BUFZ 1, C4<z>; HiZ drive
+L_0x63cf66db7dd0 .functor NOT 1, o0x7fe8cd929258, C4<0>, C4<0>, C4<0>;
+o0x7fe8cd929288 .functor BUFZ 1, C4<z>; HiZ drive
+L_0x63cf66db7e60 .functor NOT 1, o0x7fe8cd929288, C4<0>, C4<0>, C4<0>;
+L_0x63cf66db7f30 .functor AND 1, L_0x63cf66db7dd0, L_0x63cf66db7e60, C4<1>, C4<1>;
+o0x7fe8cd9292b8 .functor BUFZ 1, C4<z>; HiZ drive
+L_0x63cf66db8020 .functor AND 1, L_0x63cf66db7f30, o0x7fe8cd9292b8, C4<1>, C4<1>;
+L_0x63cf66db8110 .functor NOT 1, o0x7fe8cd929288, C4<0>, C4<0>, C4<0>;
+L_0x63cf66db81d0 .functor AND 1, L_0x63cf66db8110, o0x7fe8cd929258, C4<1>, C4<1>;
+L_0x63cf66db8320 .functor AND 1, L_0x63cf66db81d0, o0x7fe8cd9292b8, C4<1>, C4<1>;
+L_0x63cf66db8430 .functor NOT 1, o0x7fe8cd929258, C4<0>, C4<0>, C4<0>;
+L_0x63cf66db84f0 .functor AND 1, o0x7fe8cd929288, L_0x63cf66db8430, C4<1>, C4<1>;
+L_0x63cf66db85b0 .functor AND 1, L_0x63cf66db84f0, o0x7fe8cd9292b8, C4<1>, C4<1>;
+L_0x63cf66db86d0 .functor AND 1, o0x7fe8cd929288, o0x7fe8cd929258, C4<1>, C4<1>;
+L_0x63cf66db87d0 .functor AND 1, L_0x63cf66db86d0, o0x7fe8cd9292b8, C4<1>, C4<1>;
+v0x63cf66d951a0_0 .net *"_ivl_0", 0 0, L_0x63cf66db7dd0;  1 drivers
+v0x63cf66db7160_0 .net *"_ivl_10", 0 0, L_0x63cf66db81d0;  1 drivers
+v0x63cf66db7240_0 .net *"_ivl_14", 0 0, L_0x63cf66db8430;  1 drivers
+v0x63cf66db7300_0 .net *"_ivl_16", 0 0, L_0x63cf66db84f0;  1 drivers
+v0x63cf66db73e0_0 .net *"_ivl_2", 0 0, L_0x63cf66db7e60;  1 drivers
+v0x63cf66db7510_0 .net *"_ivl_20", 0 0, L_0x63cf66db86d0;  1 drivers
+v0x63cf66db75f0_0 .net *"_ivl_4", 0 0, L_0x63cf66db7f30;  1 drivers
+v0x63cf66db76d0_0 .net *"_ivl_8", 0 0, L_0x63cf66db8110;  1 drivers
+v0x63cf66db77b0_0 .net "i0", 0 0, L_0x63cf66db8020;  1 drivers
+v0x63cf66db7870_0 .net "i1", 0 0, L_0x63cf66db8320;  1 drivers
+v0x63cf66db7930_0 .net "i2", 0 0, L_0x63cf66db85b0;  1 drivers
+v0x63cf66db79f0_0 .net "i3", 0 0, L_0x63cf66db87d0;  1 drivers
+v0x63cf66db7ab0_0 .net "s0", 0 0, o0x7fe8cd929258;  0 drivers
+v0x63cf66db7b70_0 .net "s1", 0 0, o0x7fe8cd929288;  0 drivers
+v0x63cf66db7c30_0 .net "y", 0 0, o0x7fe8cd9292b8;  0 drivers
+# The file index is used to find the file name in the following table.
+:file_names 3;
+    "N/A";
+    "<interactive>";
+    "demux_1_4.v";
