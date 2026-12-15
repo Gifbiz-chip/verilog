@@ -1,0 +1,84 @@
+#! /usr/bin/vvp
+:ivl_version "12.0 (stable)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/system.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_sys.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_textio.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/v2005_math.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/va_math.vpi";
+S_0x5c3498450950 .scope module, "mux_4_1" "mux_4_1" 2 7;
+ .timescale 0 0;
+    .port_info 0 /INPUT 4 "i";
+    .port_info 1 /INPUT 2 "s";
+    .port_info 2 /OUTPUT 1 "y";
+o0x7e624c2d75e8 .functor BUFZ 4, C4<zzzz>; HiZ drive
+v0x5c34984682c0_0 .net "i", 3 0, o0x7e624c2d75e8;  0 drivers
+o0x7e624c2d7618 .functor BUFZ 2, C4<zz>; HiZ drive
+v0x5c34984683c0_0 .net "s", 1 0, o0x7e624c2d7618;  0 drivers
+v0x5c34984684a0_0 .net "y", 0 0, L_0x5c3498469690;  1 drivers
+v0x5c3498468540_0 .net "y0", 0 0, L_0x5c34984689a0;  1 drivers
+v0x5c3498468630_0 .net "y1", 0 0, L_0x5c3498468fa0;  1 drivers
+L_0x5c3498468ae0 .part o0x7e624c2d7618, 0, 1;
+L_0x5c3498468b80 .part o0x7e624c2d75e8, 0, 1;
+L_0x5c3498468c70 .part o0x7e624c2d75e8, 1, 1;
+L_0x5c34984690e0 .part o0x7e624c2d7618, 0, 1;
+L_0x5c3498469200 .part o0x7e624c2d75e8, 2, 1;
+L_0x5c34984692f0 .part o0x7e624c2d75e8, 3, 1;
+L_0x5c34984697a0 .part o0x7e624c2d7618, 1, 1;
+S_0x5c3498450b30 .scope module, "m1" "mux_2_1" 2 13, 2 1 0, S_0x5c3498450950;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "s";
+    .port_info 1 /INPUT 1 "i0";
+    .port_info 2 /INPUT 1 "i1";
+    .port_info 3 /OUTPUT 1 "y";
+L_0x5c34984687b0 .functor NOT 1, L_0x5c3498468ae0, C4<0>, C4<0>, C4<0>;
+L_0x5c3498468820 .functor AND 1, L_0x5c34984687b0, L_0x5c3498468b80, C4<1>, C4<1>;
+L_0x5c34984688e0 .functor AND 1, L_0x5c3498468ae0, L_0x5c3498468c70, C4<1>, C4<1>;
+L_0x5c34984689a0 .functor OR 1, L_0x5c3498468820, L_0x5c34984688e0, C4<0>, C4<0>;
+v0x5c3498443d20_0 .net *"_ivl_0", 0 0, L_0x5c34984687b0;  1 drivers
+v0x5c3498466c70_0 .net *"_ivl_2", 0 0, L_0x5c3498468820;  1 drivers
+v0x5c3498466d50_0 .net *"_ivl_4", 0 0, L_0x5c34984688e0;  1 drivers
+v0x5c3498466e10_0 .net "i0", 0 0, L_0x5c3498468b80;  1 drivers
+v0x5c3498466ed0_0 .net "i1", 0 0, L_0x5c3498468c70;  1 drivers
+v0x5c3498466fe0_0 .net "s", 0 0, L_0x5c3498468ae0;  1 drivers
+v0x5c34984670a0_0 .net "y", 0 0, L_0x5c34984689a0;  alias, 1 drivers
+S_0x5c34984671e0 .scope module, "m2" "mux_2_1" 2 14, 2 1 0, S_0x5c3498450950;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "s";
+    .port_info 1 /INPUT 1 "i0";
+    .port_info 2 /INPUT 1 "i1";
+    .port_info 3 /OUTPUT 1 "y";
+L_0x5c3498468db0 .functor NOT 1, L_0x5c34984690e0, C4<0>, C4<0>, C4<0>;
+L_0x5c3498468e20 .functor AND 1, L_0x5c3498468db0, L_0x5c3498469200, C4<1>, C4<1>;
+L_0x5c3498468ee0 .functor AND 1, L_0x5c34984690e0, L_0x5c34984692f0, C4<1>, C4<1>;
+L_0x5c3498468fa0 .functor OR 1, L_0x5c3498468e20, L_0x5c3498468ee0, C4<0>, C4<0>;
+v0x5c3498467450_0 .net *"_ivl_0", 0 0, L_0x5c3498468db0;  1 drivers
+v0x5c3498467530_0 .net *"_ivl_2", 0 0, L_0x5c3498468e20;  1 drivers
+v0x5c3498467610_0 .net *"_ivl_4", 0 0, L_0x5c3498468ee0;  1 drivers
+v0x5c34984676d0_0 .net "i0", 0 0, L_0x5c3498469200;  1 drivers
+v0x5c3498467790_0 .net "i1", 0 0, L_0x5c34984692f0;  1 drivers
+v0x5c34984678a0_0 .net "s", 0 0, L_0x5c34984690e0;  1 drivers
+v0x5c3498467960_0 .net "y", 0 0, L_0x5c3498468fa0;  alias, 1 drivers
+S_0x5c3498467aa0 .scope module, "m3" "mux_2_1" 2 15, 2 1 0, S_0x5c3498450950;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "s";
+    .port_info 1 /INPUT 1 "i0";
+    .port_info 2 /INPUT 1 "i1";
+    .port_info 3 /OUTPUT 1 "y";
+L_0x5c3498469420 .functor NOT 1, L_0x5c34984697a0, C4<0>, C4<0>, C4<0>;
+L_0x5c3498469490 .functor AND 1, L_0x5c3498469420, L_0x5c34984689a0, C4<1>, C4<1>;
+L_0x5c3498469590 .functor AND 1, L_0x5c34984697a0, L_0x5c3498468fa0, C4<1>, C4<1>;
+L_0x5c3498469690 .functor OR 1, L_0x5c3498469490, L_0x5c3498469590, C4<0>, C4<0>;
+v0x5c3498467cf0_0 .net *"_ivl_0", 0 0, L_0x5c3498469420;  1 drivers
+v0x5c3498467dd0_0 .net *"_ivl_2", 0 0, L_0x5c3498469490;  1 drivers
+v0x5c3498467eb0_0 .net *"_ivl_4", 0 0, L_0x5c3498469590;  1 drivers
+v0x5c3498467f70_0 .net "i0", 0 0, L_0x5c34984689a0;  alias, 1 drivers
+v0x5c3498468010_0 .net "i1", 0 0, L_0x5c3498468fa0;  alias, 1 drivers
+v0x5c3498468100_0 .net "s", 0 0, L_0x5c34984697a0;  1 drivers
+v0x5c34984681a0_0 .net "y", 0 0, L_0x5c3498469690;  alias, 1 drivers
+# The file index is used to find the file name in the following table.
+:file_names 3;
+    "N/A";
+    "<interactive>";
+    "mux_4_1.v";
