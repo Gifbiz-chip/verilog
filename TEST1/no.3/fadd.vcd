@@ -1,0 +1,95 @@
+$date
+	Thu Nov 12 19:36:07 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module fadd_tb $end
+$var wire 8 ! sum8 [7:0] $end
+$var wire 16 " sum16 [15:0] $end
+$var wire 1 # cout8 $end
+$var wire 1 $ cout16 $end
+$var reg 16 % a16 [15:0] $end
+$var reg 8 & a8 [7:0] $end
+$var reg 16 ' b16 [15:0] $end
+$var reg 8 ( b8 [7:0] $end
+$var reg 1 ) cin16 $end
+$var reg 1 * cin8 $end
+$scope module FA16 $end
+$var wire 16 + a [15:0] $end
+$var wire 16 , b [15:0] $end
+$var wire 1 ) cin $end
+$var wire 16 - sum [15:0] $end
+$var wire 1 $ cout $end
+$var parameter 32 . WIDTH $end
+$upscope $end
+$scope module FA8 $end
+$var wire 8 / a [7:0] $end
+$var wire 8 0 b [7:0] $end
+$var wire 1 * cin $end
+$var wire 8 1 sum [7:0] $end
+$var wire 1 # cout $end
+$var parameter 32 2 WIDTH $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b1000 2
+b10000 .
+$end
+#0
+$dumpvars
+b11110 1
+b10100 0
+b1010 /
+b100101100 -
+b11001000 ,
+b1100100 +
+0*
+0)
+b10100 (
+b11001000 '
+b1010 &
+b1100100 %
+0$
+0#
+b100101100 "
+b11110 !
+$end
+#10
+b0 "
+b0 -
+1$
+b0 !
+b0 1
+1#
+b1 '
+b1 ,
+b1111111111111111 %
+b1111111111111111 +
+b1 (
+b1 0
+b11111111 &
+b11111111 /
+#20
+b101110111001 "
+b101110111001 -
+0$
+b1111110 !
+b1111110 1
+0#
+1)
+b11111010000 '
+b11111010000 ,
+b1111101000 %
+b1111101000 +
+1*
+b1001011 (
+b1001011 0
+b110010 &
+b110010 /
+#40

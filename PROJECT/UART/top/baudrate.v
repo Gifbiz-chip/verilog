@@ -29,3 +29,4 @@ module baud_rate_generator(
     assign rx_enb = (rx_counter == 10'd0) ? 1'b1 : 1'b0;
 endmodule
 
+

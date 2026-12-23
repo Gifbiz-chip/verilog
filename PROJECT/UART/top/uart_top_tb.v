@@ -26,7 +26,11 @@ uart_top #(.PARITY_TYPE(1'b0)) dut(
 
 initial begin
 	clk=0;
-	forever #10 clk =~clk ;
+	forever #5 clk =~clk ;
+end
+initial begin 
+	$dumpfile("uart_top.vcd");
+	$dumpvars();
 end
 initial begin
 	rst = 1;
@@ -34,48 +38,48 @@ initial begin
 	data_in = 8'h00;
 	rdy_clr = 0;
 
-	#100;
+	#50;
 	rst = 0;
 
-	#100;
+	#50;
 	data_in = 8'hA5;
 	wr_en = 1;
 
-	#20;
+	#10;
 	wr_en = 0;
 
 	wait(rdy == 1);
-	$dispaly ("Sent data = %h" , 8'hA5 );
-	$display ("Received data = %h" , data_out ) ;
-	$dispaly ("Parity error = %b" , parity_error );
+	$display ("Sent data = %b" , 8'hA5 );
+	$display ("Received data = %b" , data_out ) ;
+	$display ("Parity error = %b" , parity_error );
 
-	#20;
+	#10;
 	rdy_clr = 1;
-	#20;
+	#10;
 	rdy_clr = 0;
 
 	wait (busy == 0);
 
-	#100;
+	#50;
 	data_in = 8'h3C;
 	wr_en =1;
 
-	#20;
+	#10;
 	wr_en = 0;
 
 	wait(rdy == 1);
-	$display ("Sent data = %h" , 8'h3C );
-	$display ("Received data = %h" , data_out );
+	$display ("Sent data = %b" , 8'h3C );
+	$display ("Received data = %b" , data_out );
 	$display ("Parity error = %b" , parity_error);
 
-	#20;
+	#10;
 	rdy_clr = 1;
 
 
-	#20;
+	#10;
 	rdy_clr = 0;
 
-	#100;
+	#50;
 	$finish;
 end
 endmodule

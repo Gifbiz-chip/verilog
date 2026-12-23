@@ -31,9 +31,8 @@ always @(posedge clk) begin
 	else begin
 		case (state)
 			idle_state : begin
-				tx <= 1;
+				tx <= 1'b1;
 				if(wr_en)begin
-					tx <= 1'b0;
 					state <= start_state;
 					data <= data_in ;
 					index<= 3'b0;

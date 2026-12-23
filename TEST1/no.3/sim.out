@@ -1,0 +1,150 @@
+#! /usr/bin/vvp
+:ivl_version "12.0 (stable)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/system.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_sys.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_textio.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/v2005_math.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/va_math.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/v2009.vpi";
+S_0x5f931adc1710 .scope package, "$unit" "$unit" 2 1;
+ .timescale 0 0;
+S_0x5f931adc18a0 .scope module, "fadd_tb" "fadd_tb" 3 1;
+ .timescale 0 0;
+v0x5f931ade3470_0 .var "a16", 15 0;
+v0x5f931ade3550_0 .var "a8", 7 0;
+v0x5f931ade3620_0 .var "b16", 15 0;
+v0x5f931ade3720_0 .var "b8", 7 0;
+v0x5f931ade37f0_0 .var "cin16", 0 0;
+v0x5f931ade3890_0 .var "cin8", 0 0;
+v0x5f931ade3960_0 .net "cout16", 0 0, L_0x5f931ade45c0;  1 drivers
+v0x5f931ade3a30_0 .net "cout8", 0 0, L_0x5f931ade3d30;  1 drivers
+v0x5f931ade3b00_0 .net "sum16", 15 0, L_0x5f931ade46b0;  1 drivers
+v0x5f931ade3c60_0 .net "sum8", 7 0, L_0x5f931ade3dd0;  1 drivers
+S_0x5f931ad87500 .scope module, "FA16" "fadd" 3 17, 4 1 0, S_0x5f931adc18a0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 16 "a";
+    .port_info 1 /INPUT 16 "b";
+    .port_info 2 /INPUT 1 "cin";
+    .port_info 3 /OUTPUT 16 "sum";
+    .port_info 4 /OUTPUT 1 "cout";
+P_0x5f931ad87690 .param/l "WIDTH" 0 4 1, +C4<00000000000000000000000000010000>;
+L_0x70302f928138 .functor BUFT 1, C4<0>, C4<0>, C4<0>, C4<0>;
+v0x5f931ad87760_0 .net *"_ivl_10", 0 0, L_0x70302f928138;  1 drivers
+v0x5f931ade1a90_0 .net *"_ivl_11", 16 0, L_0x5f931ade4ac0;  1 drivers
+v0x5f931ade1b70_0 .net *"_ivl_13", 16 0, L_0x5f931ade4c00;  1 drivers
+L_0x70302f928180 .functor BUFT 1, C4<0000000000000000>, C4<0>, C4<0>, C4<0>;
+v0x5f931ade1c60_0 .net *"_ivl_16", 15 0, L_0x70302f928180;  1 drivers
+v0x5f931ade1d40_0 .net *"_ivl_17", 16 0, L_0x5f931adf4d90;  1 drivers
+v0x5f931ade1e70_0 .net *"_ivl_3", 16 0, L_0x5f931ade47f0;  1 drivers
+L_0x70302f9280f0 .functor BUFT 1, C4<0>, C4<0>, C4<0>, C4<0>;
+v0x5f931ade1f50_0 .net *"_ivl_6", 0 0, L_0x70302f9280f0;  1 drivers
+v0x5f931ade2030_0 .net *"_ivl_7", 16 0, L_0x5f931ade4930;  1 drivers
+v0x5f931ade2110_0 .net "a", 15 0, v0x5f931ade3470_0;  1 drivers
+v0x5f931ade21f0_0 .net "b", 15 0, v0x5f931ade3620_0;  1 drivers
+v0x5f931ade22d0_0 .net "cin", 0 0, v0x5f931ade37f0_0;  1 drivers
+v0x5f931ade2390_0 .net "cout", 0 0, L_0x5f931ade45c0;  alias, 1 drivers
+v0x5f931ade2450_0 .net "sum", 15 0, L_0x5f931ade46b0;  alias, 1 drivers
+L_0x5f931ade45c0 .part L_0x5f931adf4d90, 16, 1;
+L_0x5f931ade46b0 .part L_0x5f931adf4d90, 0, 16;
+L_0x5f931ade47f0 .concat [ 16 1 0 0], v0x5f931ade3470_0, L_0x70302f9280f0;
+L_0x5f931ade4930 .concat [ 16 1 0 0], v0x5f931ade3620_0, L_0x70302f928138;
+L_0x5f931ade4ac0 .arith/sum 17, L_0x5f931ade47f0, L_0x5f931ade4930;
+L_0x5f931ade4c00 .concat [ 1 16 0 0], v0x5f931ade37f0_0, L_0x70302f928180;
+L_0x5f931adf4d90 .arith/sum 17, L_0x5f931ade4ac0, L_0x5f931ade4c00;
+S_0x5f931ade25d0 .scope module, "FA8" "fadd" 3 10, 4 1 0, S_0x5f931adc18a0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 8 "a";
+    .port_info 1 /INPUT 8 "b";
+    .port_info 2 /INPUT 1 "cin";
+    .port_info 3 /OUTPUT 8 "sum";
+    .port_info 4 /OUTPUT 1 "cout";
+P_0x5f931ade2780 .param/l "WIDTH" 0 4 1, +C4<00000000000000000000000000001000>;
+L_0x70302f928060 .functor BUFT 1, C4<0>, C4<0>, C4<0>, C4<0>;
+v0x5f931ade2850_0 .net *"_ivl_10", 0 0, L_0x70302f928060;  1 drivers
+v0x5f931ade2930_0 .net *"_ivl_11", 8 0, L_0x5f931ade41c0;  1 drivers
+v0x5f931ade2a10_0 .net *"_ivl_13", 8 0, L_0x5f931ade4300;  1 drivers
+L_0x70302f9280a8 .functor BUFT 1, C4<00000000>, C4<0>, C4<0>, C4<0>;
+v0x5f931ade2b00_0 .net *"_ivl_16", 7 0, L_0x70302f9280a8;  1 drivers
+v0x5f931ade2be0_0 .net *"_ivl_17", 8 0, L_0x5f931ade4480;  1 drivers
+v0x5f931ade2d10_0 .net *"_ivl_3", 8 0, L_0x5f931ade3f10;  1 drivers
+L_0x70302f928018 .functor BUFT 1, C4<0>, C4<0>, C4<0>, C4<0>;
+v0x5f931ade2df0_0 .net *"_ivl_6", 0 0, L_0x70302f928018;  1 drivers
+v0x5f931ade2ed0_0 .net *"_ivl_7", 8 0, L_0x5f931ade4050;  1 drivers
+v0x5f931ade2fb0_0 .net "a", 7 0, v0x5f931ade3550_0;  1 drivers
+v0x5f931ade3090_0 .net "b", 7 0, v0x5f931ade3720_0;  1 drivers
+v0x5f931ade3170_0 .net "cin", 0 0, v0x5f931ade3890_0;  1 drivers
+v0x5f931ade3230_0 .net "cout", 0 0, L_0x5f931ade3d30;  alias, 1 drivers
+v0x5f931ade32f0_0 .net "sum", 7 0, L_0x5f931ade3dd0;  alias, 1 drivers
+L_0x5f931ade3d30 .part L_0x5f931ade4480, 8, 1;
+L_0x5f931ade3dd0 .part L_0x5f931ade4480, 0, 8;
+L_0x5f931ade3f10 .concat [ 8 1 0 0], v0x5f931ade3550_0, L_0x70302f928018;
+L_0x5f931ade4050 .concat [ 8 1 0 0], v0x5f931ade3720_0, L_0x70302f928060;
+L_0x5f931ade41c0 .arith/sum 9, L_0x5f931ade3f10, L_0x5f931ade4050;
+L_0x5f931ade4300 .concat [ 1 8 0 0], v0x5f931ade3890_0, L_0x70302f9280a8;
+L_0x5f931ade4480 .arith/sum 9, L_0x5f931ade41c0, L_0x5f931ade4300;
+    .scope S_0x5f931adc18a0;
+T_0 ;
+    %vpi_call/w 3 25 "$dumpfile", "fadd.vcd" {0 0 0};
+    %vpi_call/w 3 26 "$dumpvars" {0 0 0};
+    %end;
+    .thread T_0;
+    .scope S_0x5f931adc18a0;
+T_1 ;
+    %pushi/vec4 10, 0, 8;
+    %store/vec4 v0x5f931ade3550_0, 0, 8;
+    %pushi/vec4 20, 0, 8;
+    %store/vec4 v0x5f931ade3720_0, 0, 8;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x5f931ade3890_0, 0, 1;
+    %pushi/vec4 100, 0, 16;
+    %store/vec4 v0x5f931ade3470_0, 0, 16;
+    %pushi/vec4 200, 0, 16;
+    %store/vec4 v0x5f931ade3620_0, 0, 16;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x5f931ade37f0_0, 0, 1;
+    %delay 10, 0;
+    %vpi_call/w 3 32 "$strobe", "8-bit: A=%d B=%d Cin=%b | Sum=%d Cout=%b", v0x5f931ade3550_0, v0x5f931ade3720_0, v0x5f931ade3890_0, v0x5f931ade3c60_0, v0x5f931ade3a30_0 {0 0 0};
+    %vpi_call/w 3 33 "$strobe", "16-bit: A=%d B=%d Cin=%b | Sum=%d Cout=%b", v0x5f931ade3470_0, v0x5f931ade3620_0, v0x5f931ade37f0_0, v0x5f931ade3b00_0, v0x5f931ade3960_0 {0 0 0};
+    %pushi/vec4 255, 0, 8;
+    %store/vec4 v0x5f931ade3550_0, 0, 8;
+    %pushi/vec4 1, 0, 8;
+    %store/vec4 v0x5f931ade3720_0, 0, 8;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x5f931ade3890_0, 0, 1;
+    %pushi/vec4 65535, 0, 16;
+    %store/vec4 v0x5f931ade3470_0, 0, 16;
+    %pushi/vec4 1, 0, 16;
+    %store/vec4 v0x5f931ade3620_0, 0, 16;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x5f931ade37f0_0, 0, 1;
+    %delay 10, 0;
+    %vpi_call/w 3 37 "$strobe", "8-bit: A=%d B=%d Cin=%b | Sum=%d Cout=%b", v0x5f931ade3550_0, v0x5f931ade3720_0, v0x5f931ade3890_0, v0x5f931ade3c60_0, v0x5f931ade3a30_0 {0 0 0};
+    %vpi_call/w 3 38 "$strobe", "16-bit: A=%d B=%d Cin=%b | Sum=%d Cout=%b", v0x5f931ade3470_0, v0x5f931ade3620_0, v0x5f931ade37f0_0, v0x5f931ade3b00_0, v0x5f931ade3960_0 {0 0 0};
+    %pushi/vec4 50, 0, 8;
+    %store/vec4 v0x5f931ade3550_0, 0, 8;
+    %pushi/vec4 75, 0, 8;
+    %store/vec4 v0x5f931ade3720_0, 0, 8;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x5f931ade3890_0, 0, 1;
+    %pushi/vec4 1000, 0, 16;
+    %store/vec4 v0x5f931ade3470_0, 0, 16;
+    %pushi/vec4 2000, 0, 16;
+    %store/vec4 v0x5f931ade3620_0, 0, 16;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x5f931ade37f0_0, 0, 1;
+    %delay 10, 0;
+    %vpi_call/w 3 42 "$strobe", "8-bit: A=%d B=%d Cin=%b | Sum=%d Cout=%b", v0x5f931ade3550_0, v0x5f931ade3720_0, v0x5f931ade3890_0, v0x5f931ade3c60_0, v0x5f931ade3a30_0 {0 0 0};
+    %vpi_call/w 3 43 "$strobe", "16-bit: A=%d B=%d Cin=%b | Sum=%d Cout=%b", v0x5f931ade3470_0, v0x5f931ade3620_0, v0x5f931ade37f0_0, v0x5f931ade3b00_0, v0x5f931ade3960_0 {0 0 0};
+    %delay 10, 0;
+    %vpi_call/w 3 45 "$finish" {0 0 0};
+    %end;
+    .thread T_1;
+# The file index is used to find the file name in the following table.
+:file_names 5;
+    "N/A";
+    "<interactive>";
+    "-";
+    "fadd_parameter_tb.v";
+    "fadd_parameter.v";

@@ -1,0 +1,88 @@
+$date
+	Thu Nov 12 17:25:30 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module rca_tb $end
+$var wire 4 ! sum [3:0] $end
+$var wire 1 " cout $end
+$var reg 4 # a [3:0] $end
+$var reg 4 $ b [3:0] $end
+$var reg 1 % cin $end
+$scope module uut $end
+$var wire 4 & a [3:0] $end
+$var wire 4 ' b [3:0] $end
+$var wire 1 % cin $end
+$var wire 4 ( sum [3:0] $end
+$var wire 1 " cout $end
+$var wire 5 ) c [4:0] $end
+$scope begin genblk1[0] $end
+$var parameter 2 * i $end
+$upscope $end
+$scope begin genblk1[1] $end
+$var parameter 2 + i $end
+$upscope $end
+$scope begin genblk1[2] $end
+$var parameter 3 , i $end
+$upscope $end
+$scope begin genblk1[3] $end
+$var parameter 3 - i $end
+$upscope $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b11 -
+b10 ,
+b1 +
+b0 *
+$end
+#0
+$dumpvars
+b0 )
+b0x (
+b10 '
+b1 &
+0%
+b10 $
+b1 #
+0"
+b0x !
+$end
+#3
+b0x !
+b0x (
+b1110 )
+b11 $
+b11 '
+b101 #
+b101 &
+#6
+1"
+b11110 )
+b0 !
+b0 (
+b1 $
+b1 '
+b1111 #
+b1111 &
+#9
+b1 !
+b1 (
+b11111 )
+1%
+b1111 $
+b1111 '
+#12
+b0 !
+b0 (
+b101 $
+b101 '
+b1010 #
+b1010 &
+#15
